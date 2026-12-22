@@ -1,9 +1,8 @@
-// הדביקו כאן את ההגדרות מ-Firebase (Project settings > Your apps > Web app > Config)
 window.FIREBASE_CONFIG = {
-  apiKey: "PASTE_HERE",
-  authDomain: "PASTE_HERE",
-  projectId: "PASTE_HERE",
-  storageBucket: "PASTE_HERE",
-  messagingSenderId: "PASTE_HERE",
-  appId: "PASTE_HERE"
+  apiKey: "AIzaSyCB8762Am5sLSDJ9Ai5KYxzlrF0ZqKZuSM",
+  authDomain: "housetasksba.firebaseapp.com",
+  projectId: "housetasksba",
+  storageBucket: "housetasksba.firebasestorage.app",
+  messagingSenderId: "949575153737",
+  appId: "1:949575153737:web:46a6513fb1c5c603432798"
 };
