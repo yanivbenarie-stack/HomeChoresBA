@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>משימות הבית</title>
+<meta name="claude:search" content="אפליקציית משחק לניהול משימות בית לילדים: יומן יומי של משימות חינם שכל ילד בוחר ומסמן כבוצעות, ועל כל שלוש משימות חינם מקבלים זכאות למשימת פרימיום בתשלום. לוח ניקוד צבעוני, שבוע לבחירה ולשונית הורה לעריכת המשימות, המחירים והתשלומים. דומה ללוח מטלות או צ'ור צ'ארט.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ec,#14122b);--card:light-dark(#ffffff,#211e42);--ink:light-dark(#1d1a3a,#f3f0ff);--mute:light-dark(#6b6788,#a9a4cc);--line:light-dark(#ece4d4,#332f5e);--hero:light-dark(#2b2dbf,#2b2dbf);--acc:#ffb020;--prem:light-dark(#7a1fa8,#c98bf0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 14px;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--hero);color:#fff;padding:12px 0 14px}
+header h1{font-size:28px!important}
+#who{display:none}
+header .wrap{position:relative}
+.top1{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.top1 h1{flex:1;margin:0!important}
+.tools{display:flex;direction:ltr;gap:2px;flex:none}
+.ic{width:44px;height:44px;padding:0;display:grid;place-items:center;background:transparent;color:#fff;border:0;border-radius:12px}
+.ic:hover{background:rgba(255,255,255,.12)}
+.ic svg{width:26px;height:26px}
+.av{width:64px;height:64px;border-radius:50%;background:var(--acc);color:#1d1a3a;display:grid;place-items:center;font-size:34px;font-weight:800;overflow:hidden;flex:none;border:3px solid #fff}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.avw{position:relative;flex:none}
+.me .ed{position:absolute;top:4px;left:4px;width:32px;height:32px;min-height:0;padding:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;border:0}
+.me .ed svg{width:16px;height:16px}
+.me .head{padding-left:20px}
+.me .head{display:flex;gap:14px;align-items:center}
+.kid.sm .av{width:34px;height:34px;font-size:15px;border-width:2px}
+.kid.sm .r{display:flex;gap:6px;align-items:center}.kid.sm .r b{flex:1;min-width:0}.kid.sm small{font-size:12px}
+header h1{font-size:34px;line-height:1.05;margin:0 0 4px;font-weight:800}
+header p{margin:0 0 16px;opacity:.85;font-size:15px}
+.board{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;align-items:stretch}
+.me{background:rgba(255,255,255,.16);border:3px solid var(--acc);border-radius:20px;padding:12px;position:relative;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.me b{display:block;font-size:clamp(18px,5vw,34px);line-height:1.1;font-weight:800;overflow-wrap:break-word}
+.kid.sm b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me .head>div:last-child{min-width:0;flex:1}
+@media(max-width:560px){.me{padding:10px}.me .head{gap:10px}.av{width:50px;height:50px;font-size:22px}.me .dots i{width:18px;height:18px}.me .stat{font-size:13px}.kid.sm .av{width:26px;height:26px;font-size:12px}.kid.sm .dots i{width:10px;height:10px}.kid.sm b{font-size:14px}}
+.me .dots{margin:6px 0 0}.me .dots i{width:22px;height:22px}
+.me .stat{font-size:14px;opacity:.95;line-height:1.35}
+.me .sw{position:absolute;left:10px;top:10px;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4);font-size:13px;min-height:36px;padding:0 10px}
+.side{display:grid;gap:8px;grid-auto-rows:1fr}
+.kid.sm{padding:6px 8px;border-radius:14px;cursor:default;border:2px solid rgba(255,255,255,.2);display:flex;flex-direction:column;justify-content:center}
+.kid.sm b{font-size:15px}.kid.sm .dots i{width:12px;height:12px}.kid.sm .dots{margin:4px 0}
+#pick{position:fixed;inset:0;z-index:9;background:var(--hero);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:24px 16px;overflow-y:auto}
+#pick[hidden]{display:none}
+#pick h1{font-size:40px;line-height:1.05;margin:0 0 6px;text-align:center}
+#pick p{text-align:center;opacity:.85;margin:0 0 24px}
+#pick .opts{display:grid;gap:12px;max-width:420px;width:100%;margin:0 auto}
+#pick .opts button{min-height:84px;font-size:26px;font-weight:800;background:#fff;color:var(--hero);border-radius:20px;display:flex;align-items:center;gap:14px;padding:10px 14px;text-align:start}
+#pick .opts .av{width:60px;height:60px;font-size:26px}
+#pick .opts span{flex:1;min-width:0;overflow-wrap:break-word}
+#pick .opts button:nth-child(3n+2){background:var(--acc);color:#1d1a3a}
+#pick .opts button:nth-child(3n+3){background:#c9c4ff;color:#1d1a3a}
+.kid{background:rgba(255,255,255,.1);border:3px solid transparent;border-radius:18px;padding:12px;text-align:start;color:#fff;display:block;width:100%;min-height:0}
+.kid.on{border-color:var(--acc);background:rgba(255,255,255,.18)}
+.kid b{display:block;font-size:19px}
+.dots{display:flex;gap:6px;margin:8px 0}
+.dots i{width:18px;height:18px;border-radius:50%;border:2px solid #fff;display:block}
+.dots i.f{background:var(--acc);border-color:var(--acc)}
+.kid small{display:block;font-size:13px;opacity:.9;font-weight:400}
+.kid .tok{display:inline-block;background:var(--acc);color:#1d1a3a;border-radius:99px;padding:1px 9px;font-weight:700;font-size:13px;margin-top:4px}
+@media(max-width:560px){.kid{padding:9px}.kid b{font-size:16px}.dots i{width:14px;height:14px}}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top1">
+    <h1>משימות הבית</h1>
+    <div class="tools">
+      <button class="ic" id="openParent" aria-label="הגדרות הורה" title="הגדרות הורה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      <button class="ic" data-switch="1" aria-label="החלף משתמש" title="החלף משתמש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6 1.4 0 2.7.4 3.7 1"/><path d="M15 13h6l-2-2"/><path d="M21 18h-6l2 2"/></svg></button>
+    </div>
+    <input type="file" id="photoIn" accept="image/*" hidden>
+    </div>
+    <p id="who"></p>
+    <div class="board" id="board"></div>
+  </div>
+</header>
+<div id="pick" hidden role="dialog" aria-modal="true" aria-label="בחירת משתמש">
+  <h1>מי משחק?</h1>
+  <p>הבחירה תישמר במכשיר הזה</p>
+  <div class="opts" id="pickOpts"></div>
+</div>
+
+<style>
+nav.tabs{display:flex;gap:6px;padding:14px 0 4px}
+nav.tabs button{background:var(--card);border:2px solid var(--line);flex:1}
+nav.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.week{display:flex;align-items:center;gap:6px;margin:12px 0}
+.week .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;flex:1}
+.week .d{background:var(--card);border:2px solid var(--line);padding:6px 0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;font-weight:500}
+.week .d.on{border-color:var(--hero);background:var(--hero);color:#fff}
+.week .d.today:not(.on){border-color:var(--acc)}
+.week .d small{font-size:13px;opacity:.8}
+.week .nav{background:var(--card);border:2px solid var(--line);padding:0 8px;display:grid;place-items:center}
+h2{font-size:22px;margin:18px 0 8px;line-height:1.2}
+h2 span{font-size:14px;color:var(--mute);font-weight:400}
+.list{display:grid;gap:8px}
+.row{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row .n{flex:1;font-weight:600;min-width:9em}
+.row .n small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.row.done{border-style:dashed;opacity:.75}
+.row.done .n{text-decoration:line-through}
+.chip{border-radius:99px;padding:3px 12px;font-size:14px;font-weight:700;color:#fff}
+.b1{background:var(--hero);color:#fff}.b2{background:var(--acc);color:#1d1a3a}.b3{background:transparent;border:2px solid var(--line)}
+.bp{background:var(--prem);color:light-dark(#fff,#1d1a3a)}
+.prem{border-color:var(--prem)}
+.price{font-weight:800;color:var(--prem);font-size:18px}
+.note{font-size:13px;color:var(--mute);margin:6px 0}
+.empty{padding:16px;text-align:center;color:var(--mute);background:var(--card);border-radius:16px;border:2px dashed var(--line)}
+.banner{background:var(--acc);color:#1d1a3a;border-radius:16px;padding:12px 14px;font-weight:600;margin-top:12px}
+</style>
+<main class="wrap">
+  <nav class="tabs" id="tabs">
+    <button data-tab="day" class="on">היומן</button>
+    <button data-tab="prem">פרימיום</button>
+  </nav>
+  <div id="status" class="note"></div>
+  <section id="v-day"></section>
+  <section id="v-prem" hidden></section>
+</main>
+
+<style>
+#ov{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto}
+#ov[hidden]{display:none}
+#ov .top{background:var(--ink);color:var(--bg);padding:14px 0}
+#ov .top .wrap{display:flex;align-items:center;gap:10px}
+#ov .top h2{margin:0;flex:1;font-size:22px}
+#ov .top button{background:transparent;color:inherit;border:2px solid currentColor}
+.gate{max-width:360px;margin:40px auto;padding:0 16px;text-align:center}
+.gate input{width:100%;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px;font-size:18px;min-height:48px;margin:6px 0;text-align:center}
+.gate button{width:100%;margin-top:8px}
+.gate .err{color:var(--prem);font-weight:600;min-height:1.5em}
+.ptabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:14px 0 4px}
+.ptabs button{background:var(--card);border:2px solid var(--line);padding:0 6px}
+.ptabs button.on{background:var(--hero);color:#fff;border-color:var(--hero)}
+</style>
+<div id="ov" hidden role="dialog" aria-modal="true" aria-label="הגדרות הורה">
+  <div class="top"><div class="wrap"><h2>הגדרות הורה</h2><button id="lockBtn" hidden>נעל</button><button id="closeOv">סגור</button></div></div>
+  <div class="wrap" id="ovBody"></div>
+</div>
+
+<style>
+.form{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+.form input{flex:1;min-width:8em;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 10px;font-size:16px;min-height:44px}
+.form input.s{flex:0 0 6em;min-width:5em}
+.del{background:transparent;color:var(--mute);border:2px solid var(--line);padding:0 10px}
+footer{padding:30px 0 40px;color:var(--mute);font-size:13px}
+</style>
+<style>
+#fam{position:fixed;inset:0;z-index:20;background:var(--hero);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:24px 16px}
+#fam[hidden]{display:none}
+#fam form{max-width:380px;width:100%;margin:0 auto;text-align:center}
+#fam h1{font-size:36px;line-height:1.05;margin:0 0 8px}
+#fam p{opacity:.85;margin:0 0 18px}
+#fam input{width:100%;border:0;border-radius:14px;padding:12px;font-size:20px;min-height:52px;text-align:center;color:#1d1a3a;background:#fff}
+#fam button{width:100%;margin-top:10px;background:var(--acc);color:#1d1a3a;font-size:18px;min-height:52px}
+#famErr{min-height:1.5em;color:#ffd27a;font-weight:600;margin-top:6px}
+</style>
+<div id="fam" hidden role="dialog" aria-modal="true" aria-label="כניסה למשפחה">
+  <form id="famForm">
+    <h1>משימות הבית</h1>
+    <p>הקלידו את קוד המשפחה שקיבלתם מההורה</p>
+    <input id="famIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="קוד משפחה" aria-label="קוד משפחה">
+    <div id="famErr"></div>
+    <button>כניסה</button>
+  </form>
+</div>
+<footer class="wrap" id="foot"></footer>
+
+<script src="firebase-config.js"></script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {initializeFirestore,persistentLocalCache,collection,doc,setDoc,deleteDoc,onSnapshot,writeBatch} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const DN=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+const DNL=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const TODAY=ymd(new Date());
+
+const SAMPLE={
+  kids:{k1:{name:'ילד 1',order:1},k2:{name:'ילד 2',order:2},k3:{name:'ילד 3',order:3}},
+  free:{f1:{name:'להוציא את הכלבה לטיול',times:2,order:1},f2:{name:'למיין כביסה מהמייבש',times:1,order:2},f3:{name:'לפנות את המדיח',times:1,order:3}},
+  premium:{p1:{name:'לשטוף את הרכב',price:30},p2:{name:'לשאוב אבק בכל הבית',price:20},p3:{name:'לסדר את המחסן',price:40}},
+  entries:{},settings:{}
+};
+const COLS=['kids','free','premium','entries','settings'];
+let S={kids:{},free:{},premium:{},entries:{},settings:{}};
+let db=null, mode='loading', kidsLoaded=false, seeding=false;
+let ui={kid:null,date:TODAY,tab:'day'};
+try{const u=JSON.parse(localStorage.getItem('chores-ui')||'{}');if(u.kid)ui.kid=u.kid}catch(e){}
+const saveUi=()=>{try{localStorage.setItem('chores-ui',JSON.stringify({kid:ui.kid}))}catch(e){}};
+
+/* ---------- storage ---------- */
+function localSave(){try{localStorage.setItem('chores-data',JSON.stringify(S))}catch(e){}}
+function put(col,id,obj){
+  S[col]={...S[col],[id]:obj};render();
+  if(db)setDoc(doc(db,'families',FAM,col,id),obj).catch(err=>flash('השמירה נכשלה, נסו שוב'));
+  else localSave();
+}
+function del(col,id){
+  const c={...S[col]};delete c[id];S[col]=c;render();
+  if(db)deleteDoc(doc(db,'families',FAM,col,id)).catch(()=>flash('המחיקה נכשלה'));
+  else localSave();
+}
+function flash(t){$('status').textContent=t;clearTimeout(flash.t);flash.t=setTimeout(()=>{$('status').textContent=''},4000)}
+
+/* ---------- derived ---------- */
+const kidsList=()=>Object.entries(S.kids).sort((a,b)=>(a[1].order||0)-(b[1].order||0));
+const freeList=()=>Object.entries(S.free).sort((a,b)=>(a[1].order||0)-(b[1].order||0));
+const kname=id=>S.kids[id]?.name||'—';
+function stats(k){
+  let free=0,premTaken=0,earned=0,unpaid=0;
+  for(const e of Object.values(S.entries)){
+    if(e.kid!==k)continue;
+    if(e.type==='free'&&e.status==='done')free++;
+    if(e.type==='premium'){premTaken++;if(e.status==='done'){earned+=+e.price||0;if(!e.paid)unpaid+=+e.price||0}}
+  }
+  return{free,tokens:Math.max(0,Math.floor(free/3)-premTaken),prog:free%3,earned,unpaid};
+}
+
+/* ---------- render ---------- */
+function render(){
+  const ks=kidsList();
+  if(kidsLoaded&&!seeding&&ui.kid&&Object.keys(S.kids).length&&!S.kids[ui.kid]){ui.kid=null;saveUi()}
+  const av=id=>{const k=S.kids[id]||{},src=k.photoData&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(k.photoData)?k.photoData:'';return `<div class="av">${src?`<img src="${esc(src)}" alt="">`:esc((k.name||'?').trim().charAt(0))}</div>`};
+  const dots=s=>`<div class="dots" aria-label="${s.prog} מתוך 3 לפרימיום הבא">${[0,1,2].map(j=>`<i class="${j<s.prog?'f':''}"></i>`).join('')}</div>`;
+  const loaded=kidsLoaded;
+  $('pick').hidden=!(FAM&&loaded&&!ui.kid&&ks.length&&!P.open);
+  $('pickOpts').innerHTML=ks.map(([id,k])=>`<button data-kid="${esc(id)}">${av(id)}<span>${esc(k.name)}</span></button>`).join('');
+  if(ui.kid&&S.kids[ui.kid]){
+    const s=stats(ui.kid);
+    $('board').innerHTML=`<div class="me"><button class="ed" data-photo="1" aria-label="שינוי תמונת פרופיל" title="שינוי תמונה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+      <div class="head"><div class="avw">${av(ui.kid)}</div>
+      <div><b>${esc(kname(ui.kid))}</b>${dots(s)}</div></div>
+      <div class="stat">${s.free} חינם · ${s.earned} ₪ · ${s.tokens?`<span class="tok">${s.tokens} פרימיום פתוח</span>`:`עוד ${3-s.prog} לפרימיום`}</div>
+</div>
+      <div class="side">${ks.filter(([id])=>id!==ui.kid).map(([id,k])=>{const t=stats(id);return `<div class="kid sm" aria-label="${esc(k.name)}, לצפייה בלבד"><div class="r">${av(id)}<b>${esc(k.name)}</b></div>${dots(t)}<small>${t.free} משימות${t.tokens?` · ${t.tokens} פרימיום`:''}</small></div>`}).join('')}</div>`;
+  }else $('board').innerHTML=ks.length?'':'<div style="opacity:.8">אין עדיין ילדים — הוסיפו בהגדרות הורה</div>';
+  $('who').textContent='';$('who').hidden=true;
+  for(const b of $('tabs').children)b.classList.toggle('on',b.dataset.tab===ui.tab);
+  for(const t of['day','prem'])$('v-'+t).hidden=ui.tab!==t;
+  if(ui.tab==='day')renderDay();
+  if(ui.tab==='prem')renderPrem();
+  renderParent();
+  $('foot').textContent=mode==='db'?'הנתונים מסונכרנים בין כל הטלפונים של המשפחה.':mode==='local'?'מצב מקומי: הנתונים נשמרים רק בדפדפן הזה. המשימות והמחירים הם דוגמה — ערכו אותם בהגדרות הורה.':'טוען…';
+}
+
+function slotEntry(date,fid,i){return S.entries[`${date}_${fid}_${i}`]}
+function renderDay(){
+  const d=parse(ui.date),start=new Date(d);start.setDate(d.getDate()-d.getDay());
+  const days=[...Array(7)].map((_,i)=>{const x=new Date(start);x.setDate(start.getDate()+i);return x});
+  const fl=freeList(),total=fl.reduce((a,[,f])=>a+(+f.times||1),0);
+  const week=`<div class="week"><button class="nav" data-wk="-7" aria-label="שבוע קודם"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><div class="days">${days.map(x=>{const s=ymd(x);let done=0;for(const[fid,f]of fl)for(let i=0;i<(+f.times||1);i++)if(slotEntry(s,fid,i)?.status==='done')done++;
+    return `<button class="d ${s===ui.date?'on':''} ${s===TODAY?'today':''}" data-date="${s}">${DN[x.getDay()]}<small>${x.getDate()}/${x.getMonth()+1}</small><small>${done}/${total}</small></button>`}).join('')}</div><button class="nav" data-wk="7" aria-label="שבוע הבא"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>`;
+  const future=ui.date>TODAY;
+  const rows=fl.flatMap(([fid,f])=>[...Array(+f.times||1)].map((_,i)=>{
+    const key=`${ui.date}_${fid}_${i}`,e=S.entries[key],label=esc(f.name)+((+f.times||1)>1?` <small>פעם ${i+1} מתוך ${f.times}</small>`:'');
+    if(!e)return `<div class="row"><div class="n">${label}</div>${ui.kid?`<button class="b2" data-claim="${esc(fid)}" data-i="${i}">אני לוקח/ת</button>`:'<small class="note">בחרו ילד למעלה</small>'}</div>`;
+    const mine=e.kid===ui.kid;
+    if(e.status==='done')return `<div class="row done"><div class="n">${label}<small>בוצע ע״י ${esc(kname(e.kid))}</small></div>${mine?`<button class="b3" data-undo="${esc(key)}">ביטול סימון</button>`:''}</div>`;
+    return `<div class="row"><div class="n">${label}<small>${mine?'שלך':'נלקח ע״י '+esc(kname(e.kid))}</small></div>${mine?`<button class="b1" data-done="${esc(key)}" ${future?'disabled title="אפשר לסמן רק ביום עצמו"':''}>סיימתי</button><button class="b3" data-drop="${esc(key)}">שחרר</button>`:''}</div>`;
+  })).join('');
+  const s=ui.kid?stats(ui.kid):null;
+  $('v-day').innerHTML=week+`<h2>יום ${DNL[d.getDay()]} <span>${d.getDate()}/${d.getMonth()+1}${ui.date===TODAY?' · היום':''}</span></h2>
+    <div class="list">${rows||'<div class="empty">אין משימות חינם עדיין. הוסיפו בהגדרות הורה.</div>'}</div>
+    ${s&&s.tokens?`<div class="banner">יש ל${esc(kname(ui.kid))} ${s.tokens} משימות פרימיום פתוחות — עברו ללשונית פרימיום לבחור.</div>`:''}`;
+}
+
+function renderPrem(){
+  const s=ui.kid?stats(ui.kid):null;
+  const mine=Object.entries(S.entries).filter(([,e])=>e.type==='premium'&&e.kid===ui.kid&&e.status!=='done');
+  const doneMine=Object.entries(S.entries).filter(([,e])=>e.type==='premium'&&e.kid===ui.kid&&e.status==='done').sort((a,b)=>b[1].date.localeCompare(a[1].date));
+  const list=Object.entries(S.premium).sort((a,b)=>(+a[1].price)-(+b[1].price));
+  $('v-prem').innerHTML=!ui.kid?'<div class="empty" style="margin-top:12px">בחרו ילד למעלה כדי לראות את משימות הפרימיום שלו.</div>':`
+    <h2>${esc(kname(ui.kid))} <span>${s.tokens} זכאויות פתוחות · הרווחת ${s.earned} ₪${s.unpaid?` · ${s.unpaid} ₪ ממתינים לתשלום`:''}</span></h2>
+    ${mine.length?`<h2>בביצוע</h2><div class="list">${mine.map(([id,e])=>`<div class="row prem"><div class="n">${esc(e.name)}<small>נבחר ב־${esc(e.date.split('-').reverse().slice(0,2).join('/'))}</small></div><span class="price">${esc(e.price)} ₪</span><button class="bp" data-pdone="${esc(id)}">סיימתי</button><button class="b3" data-pdrop="${esc(id)}">ויתור</button></div>`).join('')}</div>`:''}
+    <h2>רשימת הפרימיום <span>${s.tokens?'בחרו משימה':'כל 3 משימות חינם פותחות אחת'}</span></h2>
+    <div class="list">${list.map(([pid,p])=>`<div class="row prem"><div class="n">${esc(p.name)}</div><span class="price">${esc(p.price)} ₪</span><button class="bp" data-pick="${esc(pid)}" ${s.tokens?'':'disabled'}>בחר</button></div>`).join('')||'<div class="empty">אין עדיין משימות פרימיום. הוסיפו בהגדרות הורה.</div>'}</div>
+    ${doneMine.length?`<h2>הושלמו</h2><div class="list">${doneMine.slice(0,10).map(([,e])=>`<div class="row done"><div class="n">${esc(e.name)}<small>${e.paid?'שולם':'ממתין לתשלום'}</small></div><span class="price">${esc(e.price)} ₪</span></div>`).join('')}</div>`:''}`;
+}
+
+const P={open:false,ok:false,tab:'free',edit:null,err:''};
+const PT=[['free','חינם'],['prem','פרימיום'],['pay','תשלומים'],['kids','ילדים']];
+async function hash(pw){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('chores-parent:'+pw));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function renderParent(){
+  $('ov').hidden=!P.open;$('lockBtn').hidden=!P.ok;
+  if(!P.open)return;
+  const has=!!S.settings.parent?.hash;
+  if(!P.ok){
+    if(document.activeElement?.closest?.('.gate')&&!P.force)return;
+    P.force=false;
+    $('ovBody').innerHTML=`<form class="gate" id="gate">
+      <h2>${has?'הזינו סיסמת הורה':'הגדירו סיסמת הורה'}</h2>
+      ${has?'':'<p class="note">פעם ראשונה כאן. בחרו סיסמה שהילדים לא יודעים.</p>'}
+      <input id="pw1" type="password" autocomplete="${has?'current-password':'new-password'}" placeholder="סיסמה" aria-label="סיסמה">
+      ${has?'':'<input id="pw2" type="password" autocomplete="new-password" placeholder="שוב, לאימות" aria-label="אימות סיסמה">'}
+      <div class="err">${esc(P.err)}</div>
+      <button class="b1">${has?'כניסה':'שמור והיכנס'}</button>
+    </form>`;
+    setTimeout(()=>$('pw1')?.focus(),0);return;
+  }
+  const ks=kidsList(),fl=freeList(),pl=Object.entries(S.premium).sort((a,b)=>(+a[1].price)-(+b[1].price)),E=P.edit;
+  const editBtns=(col,id)=>`<button class="b3" data-edit="${col}:${esc(id)}">ערוך</button><button class="del" data-x="${col}:${esc(id)}">הסר</button>`;
+  let body='';
+  if(P.tab==='free')body=`<h2>משימות חינם <span>מופיעות בכל יום</span></h2>
+    <div class="list">${fl.map(([id,f])=>E===`free:${id}`?`<form class="form" id="ef"><input id="efn" value="${esc(f.name)}" aria-label="שם המשימה"><input id="eft" class="s" type="number" min="1" max="5" value="${esc(f.times||1)}" aria-label="פעמים ביום"><button class="b1">שמור</button><button type="button" class="b3" data-cancel="1">ביטול</button></form>`
+      :`<div class="row"><div class="n">${esc(f.name)}<small>${esc(f.times||1)} פעמים ביום</small></div>${editBtns('free',id)}</div>`).join('')||'<div class="empty">אין משימות חינם</div>'}</div>
+    <h2>הוספה</h2><form class="form" id="ff"><input id="fname" placeholder="משימה חדשה"><input id="ftimes" class="s" type="number" min="1" max="5" value="1" aria-label="פעמים ביום"><button class="b2">הוסף</button></form>
+    <p class="note">שינוי שם משימה לא משנה משימות שכבר בוצעו. משימות שבוצעו נשארות בהיסטוריה גם אם מוחקים את המשימה.</p>`;
+  if(P.tab==='prem')body=`<h2>משימות פרימיום <span>עם מחיר</span></h2>
+    <div class="list">${pl.map(([id,p])=>E===`premium:${id}`?`<form class="form" id="ep"><input id="epn" value="${esc(p.name)}" aria-label="שם המשימה"><input id="epp" class="s" type="number" min="0" value="${esc(p.price)}" aria-label="מחיר"><button class="b1">שמור</button><button type="button" class="b3" data-cancel="1">ביטול</button></form>`
+      :`<div class="row prem"><div class="n">${esc(p.name)}</div><span class="price">${esc(p.price)} ₪</span>${editBtns('premium',id)}</div>`).join('')||'<div class="empty">אין משימות פרימיום</div>'}</div>
+    <h2>הוספה</h2><form class="form" id="fp"><input id="pname" placeholder="משימת פרימיום"><input id="pprice" class="s" type="number" min="0" placeholder="₪" aria-label="מחיר"><button class="b2">הוסף</button></form>
+    <p class="note">שינוי מחיר חל על בחירות חדשות. משימה שילד כבר בחר שומרת על המחיר שהיה בזמן הבחירה.</p>`;
+  if(P.tab==='pay')body=`<h2>תשלומים</h2>
+    <div class="list">${ks.map(([id,k])=>{const s=stats(id);return `<div class="row"><div class="n">${esc(k.name)}<small>${s.free} משימות חינם · הרוויח/ה ${s.earned} ₪ סה״כ</small></div><span class="price">${s.unpaid} ₪</span><button class="b1" data-pay="${esc(id)}" ${s.unpaid?'':'disabled'}>שולם</button></div>`}).join('')}</div>`;
+  if(P.tab==='kids')body=`<h2>הילדים</h2>
+    <div class="list">${ks.map(([id,k])=>E===`kids:${id}`?`<form class="form" id="ek"><input id="ekn" value="${esc(k.name)}" aria-label="שם"><button class="b1">שמור</button><button type="button" class="b3" data-cancel="1">ביטול</button></form>`
+      :`<div class="row"><div class="n">${esc(k.name)}</div>${editBtns('kids',id)}</div>`).join('')}</div>
+    <h2>הוספה</h2><form class="form" id="fk"><input id="kname" placeholder="שם ילד/ה חדש/ה"><button class="b2">הוסף</button></form>
+    <h2>קוד המשפחה</h2><div class="row"><div class="n">${esc(FAM)}<small>את הקוד הזה נותנים לילדים כדי להיכנס מהטלפון שלהם</small></div><button class="b3" data-famout="1">נתק מכשיר זה</button></div>`;
+  if(document.activeElement?.closest?.('#ovBody form')&&!P.force)return;
+  P.force=false;
+  $('ovBody').innerHTML=`<div class="ptabs">${PT.map(([k,l])=>`<button data-ptab="${k}" class="${P.tab===k?'on':''}">${l}</button>`).join('')}</div>`+body;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+  if(b.closest('#ov'))P.force=true;
+  if(b.id==='openParent'){P.open=true;P.ok=false;P.err='';P.edit=null;P.force=true;document.body.style.overflow='hidden';render()}
+  else if(b.id==='closeOv'){P.open=false;P.ok=false;P.edit=null;document.body.style.overflow='';render()}
+  else if(b.id==='lockBtn'){P.ok=false;P.err='';render()}
+  else if(d.ptab){P.tab=d.ptab;P.edit=null;render()}
+  else if(d.edit){P.edit=d.edit;render();setTimeout(()=>$('ovBody').querySelector('form input')?.focus(),0)}
+  else if(d.cancel){P.edit=null;render()}
+  else if(d.x){if(d.sure){const[c,id]=d.x.split(':');del(c,id)}else{d.sure=1;b.textContent='בטוח?'}}
+  else if(d.kid){ui.kid=d.kid;saveUi();render()}
+  else if(d.famout){try{localStorage.removeItem('chores-family');localStorage.removeItem('chores-ui')}catch(e){};location.reload()}
+  else if(d.switch){ui.kid=null;saveUi();render()}
+  else if(d.photo){$('photoIn').value='';$('photoIn').click()}
+  else if(d.tab){ui.tab=d.tab;render()}
+  else if(d.date){ui.date=d.date;render()}
+  else if(d.wk){const x=parse(ui.date);x.setDate(x.getDate()+ +d.wk);ui.date=ymd(x);render()}
+  else if(d.claim){put('entries',`${ui.date}_${d.claim}_${d.i}`,{type:'free',task:d.claim,name:S.free[d.claim]?.name||'',date:ui.date,kid:ui.kid,status:'claimed',ts:Date.now()})}
+  else if(d.done){const e=S.entries[d.done];if(e)put('entries',d.done,{...e,status:'done',doneTs:Date.now()})}
+  else if(d.undo){const e=S.entries[d.undo];if(e)put('entries',d.undo,{...e,status:'claimed'})}
+  else if(d.drop)del('entries',d.drop);
+  else if(d.pick){const s=stats(ui.kid),p=S.premium[d.pick];if(s.tokens>0&&p)put('entries','p_'+rid(),{type:'premium',task:d.pick,name:p.name,price:+p.price||0,date:TODAY,kid:ui.kid,status:'claimed',ts:Date.now()})}
+  else if(d.pdone){const e=S.entries[d.pdone];if(e)put('entries',d.pdone,{...e,status:'done',doneTs:Date.now()})}
+  else if(d.pdrop)del('entries',d.pdrop);
+  else if(d.pay){for(const[id,e]of Object.entries(S.entries))if(e.kid===d.pay&&e.type==='premium'&&e.status==='done'&&!e.paid)put('entries',id,{...e,paid:true,paidTs:Date.now()})}
+});
+$('photoIn').addEventListener('change',async()=>{
+  const f=$('photoIn').files[0],kid=ui.kid;if(!f||!kid)return;
+  flash('מעלה תמונה…');
+  try{
+    const img=await createImageBitmap(f);const n=180,c=document.createElement('canvas');c.width=c.height=n;
+    const s=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,n,n);
+    const k={...S.kids[kid],photoData:c.toDataURL('image/jpeg',.72)};delete k.photo;delete k.photoLocal;put('kids',kid,k);
+    flash('התמונה עודכנה');
+  }catch(e){flash('לא הצלחתי להעלות את התמונה')}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&P.open){P.open=P.ok=false;document.body.style.overflow='';render()}});
+document.addEventListener('submit',async ev=>{
+  ev.preventDefault();const f=ev.target.id;P.force=true;
+  if(f==='gate'){
+    const pw=$('pw1').value,has=!!S.settings.parent?.hash;
+    if(!pw){P.err='הזינו סיסמה';P.force=true;return render()}
+    if(!has){
+      if(pw.length<4){P.err='לפחות 4 תווים';P.force=true;return render()}
+      if(pw!==$('pw2').value){P.err='הסיסמאות לא תואמות';P.force=true;return render()}
+      const h=await hash(pw);P.ok=true;P.err='';P.force=true;put('settings','parent',{hash:h,ts:Date.now()});return;
+    }
+    const h=await hash(pw);
+    if(h===S.settings.parent.hash){P.ok=true;P.err=''}else P.err='סיסמה שגויה';
+    P.force=true;return render();
+  }
+  if(!P.ok)return;
+  const E=P.edit?.split(':')[1];
+  if(f==='ef'){const v=$('efn').value.trim();P.edit=null;if(v)put('free',E,{...S.free[E],name:v,times:Math.min(5,Math.max(1,+$('eft').value||1))});else render();return}
+  if(f==='ep'){const v=$('epn').value.trim();P.edit=null;if(v)put('premium',E,{...S.premium[E],name:v,price:+$('epp').value||0});else render();return}
+  if(f==='ek'){const v=$('ekn').value.trim();P.edit=null;if(v)put('kids',E,{...S.kids[E],name:v});else render();return}
+  if(f==='fk'){const v=$('kname').value.trim();if(v)put('kids','k_'+rid(),{name:v,order:Date.now()})}
+  if(f==='ff'){const v=$('fname').value.trim();if(v)put('free','f_'+rid(),{name:v,times:Math.min(5,Math.max(1,+$('ftimes').value||1)),order:Date.now()})}
+  if(f==='fp'){const v=$('pname').value.trim(),p=+$('pprice').value;if(v)put('premium','p_'+rid(),{name:v,price:p||0})}
+});
+
+/* ---------- boot ---------- */
+const SEED={"kids": {"k1": {"name": "עומריקי", "order": 1}, "k2": {"name": "מעייני", "order": 2}, "k3": {"name": "איתוש", "order": 3}}, "free": {"f1": {"name": "להוציא את הכלבה לטיול", "order": 1, "times": 2}, "f2": {"name": "למיין כביסה מהמייבש", "order": 2, "times": 1}, "f3": {"name": "לפנות את המדיח", "order": 3, "times": 1}}, "premium": {"p1": {"name": "לשטוף את הרכב (חוץ)", "price": 50}, "p2": {"name": "לשאוב אבק בכל הבית", "price": 25}, "p3": {"name": "סידור ומיון ארון הסדינים", "price": 50}, "p4": {"name": "סידור ומיון כוורת במסדרון", "price": 75}, "p5": {"name": "קיפול כביסה (סל אחד)", "price": 25}, "p6": {"name": "קיפול כביסה (2 סלים)", "price": 50}, "p7": {"name": "ניקוי חלונות (קומה תחתונה)", "price": 75}, "p8": {"name": "ניגוב אבק (קומה תחתונה)", "price": 50}, "p9": {"name": "ניקוי פנים הרכב (פנים)", "price": 25}, "p10": {"name": "סידור ומיון ארון המגבות", "price": 40}}, "settings": {"parent": {"hash": "29391aee80fb5cf54e8fcfdb5ee69bf4e91b16e1bb5b9fb681649621f49aea19", "ts": 1797788429880}}};
+let FAM='';try{FAM=localStorage.getItem('chores-family')||''}catch(e){}
+function famGate(){
+  $('fam').hidden=!!FAM;
+  if(FAM)return;
+  $('famForm').onsubmit=e=>{e.preventDefault();const v=$('famIn').value.trim();
+    if(v.length<6||!/^[A-Za-z0-9א-ת_-]+$/.test(v)){$('famErr').textContent='לפחות 6 תווים, בלי רווחים';return}
+    try{localStorage.setItem('chores-family',v)}catch(e){};location.reload()};
+}
+function startDb(){
+  const cfg=window.FIREBASE_CONFIG;
+  if(!cfg||!cfg.projectId||/PASTE/.test(cfg.apiKey||'')){$('foot').textContent='חסרות הגדרות Firebase בקובץ firebase-config.js';flash('האתר עוד לא מחובר ל־Firebase');return}
+  db=initializeFirestore(initializeApp(cfg),{localCache:persistentLocalCache()});
+  mode='db';render();
+  let seeded=false;
+  for(const c of COLS)onSnapshot(collection(db,'families',FAM,c),{includeMetadataChanges:true},snap=>{
+    const o={};for(const d of snap.docs)o[d.id]=d.data();S[c]=o;
+    if(c==='kids'&&!snap.metadata.fromCache){
+      kidsLoaded=true;
+      if(!snap.docs.length&&!seeded){seeded=true;seeding=true;const b=writeBatch(db);for(const col of Object.keys(SEED))for(const[id,v]of Object.entries(SEED[col]))b.set(doc(db,'families',FAM,col,id),v);b.commit().finally(()=>setTimeout(()=>{seeding=false;render()},1500))}
+    }else if(c==='kids'&&snap.docs.length)kidsLoaded=true;
+    render();
+  },err=>flash('בעיה בטעינת הנתונים — בדקו את קוד המשפחה ואת כללי Firestore'));
+}
+render();famGate();if(FAM)startDb();
+}
+</script>
+</body>
+</html>
