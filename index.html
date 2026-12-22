@@ -235,7 +235,8 @@ function stats(k){
     if(e.type==='free'&&e.status==='done')free++;
     if(e.type==='premium'){premTaken++;if(e.status==='done'){earned+=+e.price||0;if(!e.paid)unpaid+=+e.price||0}}
   }
-  return{free,tokens:Math.max(0,Math.floor(free/3)-premTaken),prog:free%3,earned,unpaid};
+  const kd=S.kids[k]||{},bonus=(+kd.bonus||0)+(+kd.trialBonus||0);
+  return{free,bonus,tokens:Math.max(0,Math.floor(free/3)+bonus-premTaken),prog:free%3,earned,unpaid};
 }
 
 /* ---------- render ---------- */
@@ -336,7 +337,7 @@ function renderParent(){
     <div class="list">${ks.map(([id,k])=>{const s=stats(id);return `<div class="row"><div class="n">${esc(k.name)}<small>${s.free} משימות חינם · הרוויח/ה ${s.earned} ₪ סה״כ</small></div><span class="price">${s.unpaid} ₪</span><button class="b1" data-pay="${esc(id)}" ${s.unpaid?'':'disabled'}>שולם</button></div>`}).join('')}</div>`;
   if(P.tab==='kids')body=`<h2>הילדים</h2>
     <div class="list">${ks.map(([id,k])=>E===`kids:${id}`?`<form class="form" id="ek"><input id="ekn" value="${esc(k.name)}" aria-label="שם"><button class="b1">שמור</button><button type="button" class="b3" data-cancel="1">ביטול</button></form>`
-      :`<div class="row"><div class="n">${esc(k.name)}</div>${editBtns('kids',id)}</div>`).join('')}</div>
+      :`<div class="row"><div class="n">${esc(k.name)}<small>${stats(id).bonus} זכאויות פרימיום במתנה</small></div><button class="bp" data-bonus="${esc(id)}">+1 פרימיום</button>${editBtns('kids',id)}</div>`).join('')}</div>
     <h2>הוספה</h2><form class="form" id="fk"><input id="kname" placeholder="שם ילד/ה חדש/ה"><button class="b2">הוסף</button></form>
     <h2>קוד המשפחה</h2><div class="row"><div class="n">${esc(FAM)}<small>את הקוד הזה נותנים לילדים כדי להיכנס מהטלפון שלהם</small></div><button class="b3" data-famout="1">נתק מכשיר זה</button></div>`;
   if(document.activeElement?.closest?.('#ovBody form')&&!P.force)return;
@@ -356,6 +357,7 @@ document.addEventListener('click',ev=>{
   else if(d.cancel){P.edit=null;render()}
   else if(d.x){if(d.sure){const[c,id]=d.x.split(':');del(c,id)}else{d.sure=1;b.textContent='בטוח?'}}
   else if(d.kid){ui.kid=d.kid;saveUi();render()}
+  else if(d.bonus&&P.ok){const k=S.kids[d.bonus];if(k){put('kids',d.bonus,{...k,bonus:(+k.bonus||0)+1});flash('נוספה זכאות פרימיום ל'+k.name)}}
   else if(d.famout){try{localStorage.removeItem('chores-family');localStorage.removeItem('chores-ui')}catch(e){};location.reload()}
   else if(d.switch){ui.kid=null;saveUi();render()}
   else if(d.photo){$('photoIn').value='';$('photoIn').click()}
@@ -421,13 +423,19 @@ function startDb(){
   if(!cfg||!cfg.projectId||/PASTE/.test(cfg.apiKey||'')){$('foot').textContent='חסרות הגדרות Firebase בקובץ firebase-config.js';flash('האתר עוד לא מחובר ל־Firebase');return}
   db=initializeFirestore(initializeApp(cfg),{localCache:persistentLocalCache()});
   mode='db';render();
-  let seeded=false;
+  let seeded=false,trialDone=false;const fresh=new Set();
   for(const c of COLS)onSnapshot(collection(db,'families',FAM,c),{includeMetadataChanges:true},snap=>{
     const o={};for(const d of snap.docs)o[d.id]=d.data();S[c]=o;
     if(c==='kids'&&!snap.metadata.fromCache){
       kidsLoaded=true;
       if(!snap.docs.length&&!seeded){seeded=true;seeding=true;const b=writeBatch(db);for(const col of Object.keys(SEED))for(const[id,v]of Object.entries(SEED[col]))b.set(doc(db,'families',FAM,col,id),v);b.commit().finally(()=>setTimeout(()=>{seeding=false;render()},1500))}
     }else if(c==='kids'&&snap.docs.length)kidsLoaded=true;
+    if(!snap.metadata.fromCache)fresh.add(c);
+    if(!trialDone&&!seeding&&fresh.has('kids')&&fresh.has('settings')&&Object.keys(S.kids).length&&!S.settings.trial){
+      trialDone=true;
+      for(const id of Object.keys(S.kids))setDoc(doc(db,'families',FAM,'kids',id),{trialBonus:1},{merge:true});
+      setDoc(doc(db,'families',FAM,'settings','trial'),{ts:Date.now()});
+    }
     render();
   },err=>flash('בעיה בטעינת הנתונים — בדקו את קוד המשפחה ואת כללי Firestore'));
 }
